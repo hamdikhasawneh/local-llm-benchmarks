@@ -1,0 +1,19 @@
+{
+  "pdf_path": "<desktop>\\Land Cruiser Manual.pdf",
+  "model_path": "<project-root>\\granite_experiment\\artifacts\\granite-4.0-micro-Q4_K_M.gguf",
+  "runtime_directory": "<project-root>\\granite_experiment\\artifacts\\runtime",
+  "inference_url": "http://127.0.0.1:18082",
+  "inference_alias": "granite-rag-baseline",
+  "ui_port": 7861,
+  "threads": 6,
+  "threads_batch": 6,
+  "context": 4096,
+  "batch": 128,
+  "ubatch": 128,
+  "slots": 1,
+  "gpu_layers": 0,
+  "default_prompt_mode": "A",
+  "transport_timeout_connect_seconds": 5,
+  "transport_timeout_read_seconds": 90,
+  "full_benchmark_enabled": false
+}

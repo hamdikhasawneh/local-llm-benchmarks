@@ -1,0 +1,20 @@
+{
+  "model": {
+    "repository": "ibm-granite/granite-4.0-micro-GGUF",
+    "revision": "ec48475f0c811d812fbfb61975717a9c36eeb652",
+    "filename": "granite-4.0-micro-Q4_K_M.gguf",
+    "size": 2099502528,
+    "sha256": "97c417dcc0534b0737c74016fb2af083cb17c3b51eaac621192d23961b7024eb",
+    "url": "https://huggingface.co/ibm-granite/granite-4.0-micro-GGUF/resolve/ec48475f0c811d812fbfb61975717a9c36eeb652/granite-4.0-micro-Q4_K_M.gguf",
+    "architecture": "dense granite; NOT h-micro"
+  },
+  "runtime": {
+    "repository": "ggml-org/llama.cpp",
+    "tag": "b12413",
+    "commit": "dd099a6bf30c50627f6ae18915fbb687539a704d",
+    "filename": "llama-b12413-bin-win-cpu-x64.zip",
+    "size": 25142557,
+    "sha256": "4d2e557f15ecdde59ff1be87f7cd208e43075abde93de29d61e7bbd7cb78004c",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12413/llama-b12413-bin-win-cpu-x64.zip"
+  }
+}

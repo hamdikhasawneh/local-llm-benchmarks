@@ -1,0 +1,5 @@
+# User-shortened evaluation addendum
+
+This supersedes the original full-execution plan after the user requested an initial 10?15-question comparison. The matched manifest is INITIAL_RUN.json and its referenced plan.json/completed.json. Twelve questions are scored using the unchanged frozen gold and rubric; original completed results are reused, with only ten missing answers run. No additional warm-up question, repetition, cache-repeat or controlled-raw inference was issued after shortening. No artifacts were downloaded.
+
+Question selection occurred after some outputs were seen and maximized regression reuse plus width/speed/phase coverage; it is not an unbiased random sample or unseen holdout. Different run phases and worker warm states are disclosed. Extra/unmatched trials remain preserved and are not counted in head-to-head accuracy/latency. Assistant-only semantic review is explicit. No statistical significance or model-only causation is claimed. Reference the final report for exact counts, performance boundaries, limitations and integrity checks.

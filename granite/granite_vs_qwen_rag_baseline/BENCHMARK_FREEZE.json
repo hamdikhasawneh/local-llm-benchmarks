@@ -1,0 +1,17 @@
+{
+  "frozen_at_utc": "2026-11-16T10:27:05.925729+00:00",
+  "files": {
+    "BENCHMARK_QUESTIONS.json": "407f9d35d7bfc79d63213dafd92fd87f8d4c308f80d85e0000aa84b9b58e98e9",
+    "FROZEN_RETRIEVAL.json": "ca3e41e941721ffd6a89a686b8af69990ff311b8d3f21d1a90dec0498f342a9c",
+    "benchmark/rubric.json": "cede621c4a1ef713457689c4a3511686345e42d2972a3a98dd1db42370a3a4b2",
+    "prompts/A_original.json": "27d6f6ea1a0c93f999f3edc02a3b54b83d8bd64a367c6e420a81a89916a53755",
+    "prompts/B_grounding.json": "648158bd56f70b97c5b6a0005ac7071cb6bf6ea701a5a3dbdaeb12002b88f15f",
+    "pipeline_core.py": "e4b8023f4167de78be5b4637eb11d9d57f04f44f23cecd20fbc3aa22aa585002",
+    "rag_pipeline.py": "5d2582a939c069f6f1d1f5c28fb07400d14a9486d7e40fa2897330d98b085c62",
+    "granite_adapter.py": "d3336132d97f493f1c847b416816be078ac300b84f02819a4471a99dcba2435c"
+  },
+  "known_cases": 24,
+  "additional_questions": 30,
+  "total_questions": 54,
+  "policy": "No question, expected-answer, source-context or prompt tuning after this freeze. Pilot may correct measurement code only; execution-source hashes recorded per run."
+}

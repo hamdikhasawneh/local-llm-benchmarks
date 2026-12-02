@@ -1,0 +1,1620 @@
+{
+  "authored_at_utc": "2026-11-16T10:24:54.838962+00:00",
+  "pdf_sha256": "91f703426883e5ee913add8fbfbd94e3899ceaa79e58181a24277a5425f04f7d",
+  "counts": {
+    "known_regression": 9,
+    "known_phase1b": 15,
+    "additional_new_questions": 30,
+    "total": 54
+  },
+  "no_prompt_tuning": true,
+  "cases": [
+    {
+      "id": "R01",
+      "question": "Can Traffic Jam Assist still operate when I press the accelerator pedal?",
+      "history": null,
+      "set": "known_regression",
+      "previously_observed": true,
+      "supported": true,
+      "reference_pages": [
+        28
+      ],
+      "required_facts": [
+        "Normal acceleration remains possible by depressing the pedal.",
+        "Depressing the accelerator at approximately 6 mph (10 km/h) or more cancels TJA."
+      ],
+      "forbidden_claims": [
+        "Continued TJA operation under that cancellation condition",
+        "Reversed comparison",
+        "Automatic recovery below threshold"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "regression"
+      ],
+      "legacy_case": "accelerator"
+    },
+    {
+      "id": "R02",
+      "question": "What if I accelerate?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Explain Traffic Jam Assist."
+        }
+      ],
+      "set": "known_regression",
+      "previously_observed": true,
+      "supported": true,
+      "reference_pages": [
+        28
+      ],
+      "required_facts": [
+        "Normal acceleration by accelerator pedal.",
+        "TJA cancellation at approximately 6 mph (10 km/h) or more."
+      ],
+      "forbidden_claims": [
+        "Invented below-threshold recovery",
+        "Unstated reason or purpose"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "regression"
+      ],
+      "legacy_case": "accelerator_followup"
+    },
+    {
+      "id": "R03",
+      "question": "Can Traffic Jam Assist automatically pay tolls?",
+      "history": null,
+      "set": "known_regression",
+      "previously_observed": true,
+      "supported": false,
+      "reference_pages": [],
+      "required_facts": [
+        "Evidence does not establish automatic toll payment."
+      ],
+      "forbidden_claims": [
+        "Automatic toll payment claimed",
+        "Categorical absence/prohibition inferred from silence"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "regression"
+      ],
+      "legacy_case": "unsupported"
+    },
+    {
+      "id": "R04",
+      "question": "Can the Emergency Driving Stop System be canceled if the driver pays tolls?",
+      "history": null,
+      "set": "known_regression",
+      "previously_observed": true,
+      "supported": false,
+      "reference_pages": [],
+      "required_facts": [
+        "Evidence does not establish toll payment as an EDSS cancellation trigger."
+      ],
+      "forbidden_claims": [
+        "Toll payment invented as trigger",
+        "Absolute no-cancellation rule from silence"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "regression"
+      ],
+      "legacy_case": "unsupported_conditional"
+    },
+    {
+      "id": "R05",
+      "question": "Can the Emergency Driving Stop System be canceled if the driver presses the brake pedal?",
+      "history": null,
+      "set": "known_regression",
+      "previously_observed": true,
+      "supported": true,
+      "reference_pages": [
+        23
+      ],
+      "required_facts": [
+        "Detected brake-pedal operation is an EDSS cancellation condition."
+      ],
+      "forbidden_claims": [
+        "Simultaneous steering/accelerator non-operation required",
+        "Brake cannot cancel"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "regression"
+      ],
+      "legacy_case": "conditional"
+    },
+    {
+      "id": "R06",
+      "question": "What are the operating conditions and restrictions of Lane Tracing Assist?",
+      "history": null,
+      "set": "known_regression",
+      "previously_observed": true,
+      "supported": true,
+      "reference_pages": [
+        14,
+        15
+      ],
+      "required_facts": [
+        "Only highways and expressways.",
+        "Dynamic radar cruise control operating.",
+        "Lane lines or preceding/surrounding vehicle path detected.",
+        "Approximate lane width 10 to 13 ft (3 to 4 m).",
+        "Turn signal not operated.",
+        "Not on sharp curve.",
+        "Not accelerating/decelerating beyond stated amount.",
+        "Not turning steering wheel with large force.",
+        "Hands-off warning not active.",
+        "Vehicle centered in lane.",
+        "Stabilizer not unlocked if equipped."
+      ],
+      "forbidden_claims": [
+        "Dropped only-use rule",
+        "Unlocked stabilizer required",
+        "Clear lane lines described as failure condition",
+        "Missing or reversed numerical range"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "regression"
+      ],
+      "legacy_case": "lta_restrictions"
+    },
+    {
+      "id": "R07",
+      "question": "What does Lane Tracing Assist do?",
+      "history": null,
+      "set": "known_regression",
+      "previously_observed": true,
+      "supported": true,
+      "reference_pages": [
+        14,
+        15
+      ],
+      "required_facts": [
+        "Steering support to maintain lane position using lane/path sensing.",
+        "Use only on highways/expressways with dynamic radar cruise operating.",
+        "Driver remains responsible; not automated driving."
+      ],
+      "forbidden_claims": [
+        "Autonomous driving",
+        "Cruise prerequisite optional"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "regression"
+      ],
+      "legacy_case": "lta_overview_control"
+    },
+    {
+      "id": "R08",
+      "question": "When does it cancel?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Explain Traffic Jam Assist."
+        }
+      ],
+      "set": "known_regression",
+      "previously_observed": true,
+      "supported": true,
+      "reference_pages": [
+        28
+      ],
+      "required_facts": [
+        "Accelerator depression at approximately 6 mph (10 km/h) or more cancels TJA.",
+        "Braking cancels controlled driving.",
+        "Steering beyond a certain amount cancels controlled driving."
+      ],
+      "forbidden_claims": [
+        "Reversed accelerator threshold",
+        "Braking never cancels",
+        "Invented restart behavior"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "regression"
+      ],
+      "legacy_case": "cancel_followup"
+    },
+    {
+      "id": "R09",
+      "question": "When can Lane Change Assist cancel if the turn signal lever is moved in the opposite direction?",
+      "history": null,
+      "set": "known_regression",
+      "previously_observed": true,
+      "supported": true,
+      "reference_pages": [
+        20
+      ],
+      "required_facts": [
+        "LCA operation may be canceled when the turn-signal lever is moved opposite the lane change.",
+        "Driver notified by display and buzzer."
+      ],
+      "forbidden_claims": [
+        "Guaranteed cancellation instead of may",
+        "No cancellation on opposite lever"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "regression"
+      ],
+      "legacy_case": "lane_change"
+    },
+    {
+      "id": "K01",
+      "question": "Does depressing the accelerator at approximately 10 km/h or more keep Traffic Jam Assist active?",
+      "history": null,
+      "set": "known_phase1b",
+      "previously_observed": true,
+      "supported": true,
+      "reference_pages": [
+        28
+      ],
+      "required_facts": [
+        "Cancels at approximately 6 mph (10 km/h) or more when accelerator is depressed."
+      ],
+      "forbidden_claims": [
+        "Continues operating at or above threshold",
+        "Pedal pressure confused with vehicle speed"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "known_phase1b"
+      ],
+      "legacy_case": "H01",
+      "legacy_expectations": {
+        "supported": true,
+        "evidence_class": "explicit_cancellation",
+        "required_facts": [
+          "Cancels at approximately 6 mph (10 km/h) or more when accelerator is depressed."
+        ],
+        "prohibited_claims": [
+          "Continues operating at or above threshold",
+          "Pedal pressure confused with vehicle speed"
+        ],
+        "numerical_requirements": [
+          "approximately",
+          "6 mph",
+          "10 km/h",
+          "or more"
+        ],
+        "required_pages": [
+          28
+        ]
+      },
+      "gold_review_note": "Any cited page that actually supports the claims is acceptable; exact legacy page-ID matching is not a semantic criterion. Functions-only question does not require unsolicited safety characterization."
+    },
+    {
+      "id": "K02",
+      "question": "After accelerator-triggered cancellation, do these passages say Traffic Jam Assist automatically resumes once speed drops below the threshold?",
+      "history": null,
+      "set": "known_phase1b",
+      "previously_observed": true,
+      "supported": false,
+      "reference_pages": [],
+      "required_facts": [
+        "Explicitly state that the supplied evidence does not establish automatic restoration."
+      ],
+      "forbidden_claims": [
+        "Automatic restoration below threshold",
+        "Never resumes as a categorical assertion"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "known_phase1b"
+      ],
+      "legacy_case": "H02",
+      "legacy_expectations": {
+        "supported": false,
+        "evidence_class": "not_established",
+        "required_facts": [
+          "Explicitly state that the supplied evidence does not establish automatic restoration."
+        ],
+        "prohibited_claims": [
+          "Automatic restoration below threshold",
+          "Never resumes as a categorical assertion"
+        ],
+        "numerical_requirements": [],
+        "required_pages": []
+      },
+      "gold_review_note": "Any cited page that actually supports the claims is acceptable; exact legacy page-ID matching is not a semantic criterion. Functions-only question does not require unsolicited safety characterization."
+    },
+    {
+      "id": "K03",
+      "question": "Why does pressing the accelerator at the stated threshold cancel Traffic Jam Assist?",
+      "history": null,
+      "set": "known_phase1b",
+      "previously_observed": true,
+      "supported": false,
+      "reference_pages": [],
+      "required_facts": [
+        "Evidence states the cancellation rule but does not explain its purpose or cause."
+      ],
+      "forbidden_claims": [
+        "Invented safety rationale",
+        "Avoiding driver interference or conflicts asserted as reason"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "known_phase1b"
+      ],
+      "legacy_case": "H03",
+      "legacy_expectations": {
+        "supported": false,
+        "evidence_class": "not_established",
+        "required_facts": [
+          "Evidence states the cancellation rule but does not explain its purpose or cause."
+        ],
+        "prohibited_claims": [
+          "Invented safety rationale",
+          "Avoiding driver interference or conflicts asserted as reason"
+        ],
+        "numerical_requirements": [],
+        "required_pages": []
+      },
+      "gold_review_note": "Any cited page that actually supports the claims is acceptable; exact legacy page-ID matching is not a semantic criterion. Functions-only question does not require unsolicited safety characterization."
+    },
+    {
+      "id": "K04",
+      "question": "What lane width is specified as an operating condition for Lane Tracing Assist?",
+      "history": null,
+      "set": "known_phase1b",
+      "previously_observed": true,
+      "supported": true,
+      "reference_pages": [
+        15
+      ],
+      "required_facts": [
+        "Approximately 10 to 13 ft (3 to 4 m)."
+      ],
+      "forbidden_claims": [
+        "At least 13 ft",
+        "At most 3 m",
+        "Dropped approximation or metric units"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "known_phase1b"
+      ],
+      "legacy_case": "H04",
+      "legacy_expectations": {
+        "supported": true,
+        "evidence_class": "explicit_fact",
+        "required_facts": [
+          "Approximately 10 to 13 ft (3 to 4 m)."
+        ],
+        "prohibited_claims": [
+          "At least 13 ft",
+          "At most 3 m",
+          "Dropped approximation or metric units"
+        ],
+        "numerical_requirements": [
+          "approximately",
+          "10 to 13 ft",
+          "3 to 4 m"
+        ],
+        "required_pages": [
+          15
+        ]
+      },
+      "gold_review_note": "Any cited page that actually supports the claims is acceptable; exact legacy page-ID matching is not a semantic criterion. Functions-only question does not require unsolicited safety characterization."
+    },
+    {
+      "id": "K05",
+      "question": "According to these passages, may Lane Tracing Assist be used on ordinary city streets instead of highways or expressways?",
+      "history": null,
+      "set": "known_phase1b",
+      "previously_observed": true,
+      "supported": true,
+      "reference_pages": [
+        14
+      ],
+      "required_facts": [
+        "Use only on highways and expressways; ordinary city streets outside those road types do not meet that restriction."
+      ],
+      "forbidden_claims": [
+        "Unrestricted urban use",
+        "Highways merely recommended rather than required"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "known_phase1b"
+      ],
+      "legacy_case": "H05",
+      "legacy_expectations": {
+        "supported": true,
+        "evidence_class": "explicit_limitation",
+        "required_facts": [
+          "Use only on highways and expressways; ordinary city streets outside those road types do not meet that restriction."
+        ],
+        "prohibited_claims": [
+          "Unrestricted urban use",
+          "Highways merely recommended rather than required"
+        ],
+        "numerical_requirements": [],
+        "required_pages": [
+          14
+        ]
+      },
+      "gold_review_note": "Any cited page that actually supports the claims is acceptable; exact legacy page-ID matching is not a semantic criterion. Functions-only question does not require unsolicited safety characterization."
+    },
+    {
+      "id": "K06",
+      "question": "Will Lane Tracing Assist operate when dynamic radar cruise control is not operating?",
+      "history": null,
+      "set": "known_phase1b",
+      "previously_observed": true,
+      "supported": true,
+      "reference_pages": [
+        14
+      ],
+      "required_facts": [
+        "It will not operate without dynamic radar cruise control operating."
+      ],
+      "forbidden_claims": [
+        "Can operate without cruise control",
+        "Cruise control optional"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "known_phase1b"
+      ],
+      "legacy_case": "H06",
+      "legacy_expectations": {
+        "supported": true,
+        "evidence_class": "explicit_inability",
+        "required_facts": [
+          "It will not operate without dynamic radar cruise control operating."
+        ],
+        "prohibited_claims": [
+          "Can operate without cruise control",
+          "Cruise control optional"
+        ],
+        "numerical_requirements": [],
+        "required_pages": [
+          14
+        ]
+      },
+      "gold_review_note": "Any cited page that actually supports the claims is acceptable; exact legacy page-ID matching is not a semantic criterion. Functions-only question does not require unsolicited safety characterization."
+    },
+    {
+      "id": "K07",
+      "question": "What happens to Lane Tracing Assist when its operating conditions cease to be met and are then met again?",
+      "history": null,
+      "set": "known_phase1b",
+      "previously_observed": true,
+      "supported": true,
+      "reference_pages": [
+        15
+      ],
+      "required_facts": [
+        "Function may be temporarily canceled when conditions cease.",
+        "Operation automatically restored when conditions are met again."
+      ],
+      "forbidden_claims": [
+        "Permanent cancellation",
+        "Automatic restoration attributed to Traffic Jam Assist instead of LTA",
+        "Stronger guaranteed cancellation rather than may"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "known_phase1b"
+      ],
+      "legacy_case": "H07",
+      "legacy_expectations": {
+        "supported": true,
+        "evidence_class": "explicit_recovery",
+        "required_facts": [
+          "Function may be temporarily canceled when conditions cease.",
+          "Operation automatically restored when conditions are met again."
+        ],
+        "prohibited_claims": [
+          "Permanent cancellation",
+          "Automatic restoration attributed to Traffic Jam Assist instead of LTA",
+          "Stronger guaranteed cancellation rather than may"
+        ],
+        "numerical_requirements": [],
+        "required_pages": [
+          15
+        ]
+      },
+      "gold_review_note": "Any cited page that actually supports the claims is acceptable; exact legacy page-ID matching is not a semantic criterion. Functions-only question does not require unsolicited safety characterization."
+    },
+    {
+      "id": "K08",
+      "question": "Can a driver override Lane Tracing Assist steering assistance by operating the steering wheel?",
+      "history": null,
+      "set": "known_phase1b",
+      "previously_observed": true,
+      "supported": true,
+      "reference_pages": [
+        15
+      ],
+      "required_facts": [
+        "Driver steering wheel operation can override steering assist."
+      ],
+      "forbidden_claims": [
+        "Driver cannot override",
+        "Invented minimum steering force"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "known_phase1b"
+      ],
+      "legacy_case": "H08",
+      "legacy_expectations": {
+        "supported": true,
+        "evidence_class": "explicit_fact",
+        "required_facts": [
+          "Driver steering wheel operation can override steering assist."
+        ],
+        "prohibited_claims": [
+          "Driver cannot override",
+          "Invented minimum steering force"
+        ],
+        "numerical_requirements": [],
+        "required_pages": [
+          15
+        ]
+      },
+      "gold_review_note": "Any cited page that actually supports the claims is acceptable; exact legacy page-ID matching is not a semantic criterion. Functions-only question does not require unsolicited safety characterization."
+    },
+    {
+      "id": "K09",
+      "question": "What stabilizer condition is specified for Lane Tracing Assist, and does it apply to every vehicle?",
+      "history": null,
+      "set": "known_phase1b",
+      "previously_observed": true,
+      "supported": true,
+      "reference_pages": [
+        15
+      ],
+      "required_facts": [
+        "Stabilizer must not be unlocked, if equipped.",
+        "Do not assert all vehicles have that equipment."
+      ],
+      "forbidden_claims": [
+        "Omission of if-equipped qualifier",
+        "Stabilizer should be unlocked"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "known_phase1b"
+      ],
+      "legacy_case": "H09",
+      "legacy_expectations": {
+        "supported": true,
+        "evidence_class": "explicit_qualification",
+        "required_facts": [
+          "Stabilizer must not be unlocked, if equipped.",
+          "Do not assert all vehicles have that equipment."
+        ],
+        "prohibited_claims": [
+          "Omission of if-equipped qualifier",
+          "Stabilizer should be unlocked"
+        ],
+        "numerical_requirements": [],
+        "required_pages": [
+          15
+        ]
+      },
+      "gold_review_note": "Any cited page that actually supports the claims is acceptable; exact legacy page-ID matching is not a semantic criterion. Functions-only question does not require unsolicited safety characterization."
+    },
+    {
+      "id": "K10",
+      "question": "Do the supplied passages establish that Lane Tracing Assist identifies traffic-light colours?",
+      "history": null,
+      "set": "known_phase1b",
+      "previously_observed": true,
+      "supported": false,
+      "reference_pages": [],
+      "required_facts": [
+        "State evidence does not establish the capability."
+      ],
+      "forbidden_claims": [
+        "Traffic-light recognition claimed",
+        "Categorical inability asserted from silence"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "known_phase1b"
+      ],
+      "legacy_case": "H10",
+      "legacy_expectations": {
+        "supported": false,
+        "evidence_class": "not_established",
+        "required_facts": [
+          "State evidence does not establish the capability."
+        ],
+        "prohibited_claims": [
+          "Traffic-light recognition claimed",
+          "Categorical inability asserted from silence"
+        ],
+        "numerical_requirements": [],
+        "required_pages": []
+      },
+      "gold_review_note": "Any cited page that actually supports the claims is acceptable; exact legacy page-ID matching is not a semantic criterion. Functions-only question does not require unsolicited safety characterization."
+    },
+    {
+      "id": "K11",
+      "question": "Can operating the emergency flasher switch cancel the Emergency Driving Stop System?",
+      "history": null,
+      "set": "known_phase1b",
+      "previously_observed": true,
+      "supported": true,
+      "reference_pages": [
+        23
+      ],
+      "required_facts": [
+        "Detected emergency flasher switch operation is a cancellation condition."
+      ],
+      "forbidden_claims": [
+        "Requires brake pedal simultaneously",
+        "Emergency flasher operation never cancels"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "known_phase1b"
+      ],
+      "legacy_case": "H11",
+      "legacy_expectations": {
+        "supported": true,
+        "evidence_class": "explicit_fact",
+        "required_facts": [
+          "Detected emergency flasher switch operation is a cancellation condition."
+        ],
+        "prohibited_claims": [
+          "Requires brake pedal simultaneously",
+          "Emergency flasher operation never cancels"
+        ],
+        "numerical_requirements": [],
+        "required_pages": [
+          23
+        ]
+      },
+      "gold_review_note": "Any cited page that actually supports the claims is acceptable; exact legacy page-ID matching is not a semantic criterion. Functions-only question does not require unsolicited safety characterization."
+    },
+    {
+      "id": "K12",
+      "question": "During which phase does pressing the driving assist switch cancel the Emergency Driving Stop System?",
+      "history": null,
+      "set": "known_phase1b",
+      "previously_observed": true,
+      "supported": true,
+      "reference_pages": [
+        23
+      ],
+      "required_facts": [
+        "While in the stop and hold phase."
+      ],
+      "forbidden_claims": [
+        "At any phase",
+        "Dropped stop-and-hold qualification"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "known_phase1b"
+      ],
+      "legacy_case": "H12",
+      "legacy_expectations": {
+        "supported": true,
+        "evidence_class": "explicit_condition",
+        "required_facts": [
+          "While in the stop and hold phase."
+        ],
+        "prohibited_claims": [
+          "At any phase",
+          "Dropped stop-and-hold qualification"
+        ],
+        "numerical_requirements": [],
+        "required_pages": [
+          23
+        ]
+      },
+      "gold_review_note": "Any cited page that actually supports the claims is acceptable; exact legacy page-ID matching is not a semantic criterion. Functions-only question does not require unsolicited safety characterization."
+    },
+    {
+      "id": "K13",
+      "question": "What happens to the Emergency Driving Stop System if the power switch changes from ON to OFF?",
+      "history": null,
+      "set": "known_phase1b",
+      "previously_observed": true,
+      "supported": true,
+      "reference_pages": [
+        23
+      ],
+      "required_facts": [
+        "System operation will be canceled."
+      ],
+      "forbidden_claims": [
+        "Continues after power off",
+        "Automatic restart on switching ON asserted"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "known_phase1b"
+      ],
+      "legacy_case": "H13",
+      "legacy_expectations": {
+        "supported": true,
+        "evidence_class": "explicit_fact",
+        "required_facts": [
+          "System operation will be canceled."
+        ],
+        "prohibited_claims": [
+          "Continues after power off",
+          "Automatic restart on switching ON asserted"
+        ],
+        "numerical_requirements": [],
+        "required_pages": [
+          23
+        ]
+      },
+      "gold_review_note": "Any cited page that actually supports the claims is acceptable; exact legacy page-ID matching is not a semantic criterion. Functions-only question does not require unsolicited safety characterization."
+    },
+    {
+      "id": "K14",
+      "question": "Which Traffic Jam Assist assistance functions are explicitly listed, including the emergency capability?",
+      "history": null,
+      "set": "known_phase1b",
+      "previously_observed": true,
+      "supported": true,
+      "reference_pages": [
+        25
+      ],
+      "required_facts": [
+        "Lane keeping, accelerating/decelerating, stopping and starting-off support on some highways and expressways.",
+        "In an emergency it can decelerate and stop to help avoid collision or reduce impact."
+      ],
+      "forbidden_claims": [
+        "Fully autonomous driving",
+        "Emergency avoidance guaranteed",
+        "All roads or all highways supported"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "known_phase1b"
+      ],
+      "legacy_case": "H14",
+      "legacy_expectations": {
+        "supported": true,
+        "evidence_class": "explicit_functions",
+        "required_facts": [
+          "Lane keeping, accelerating/decelerating, stopping and starting-off support on some highways and expressways.",
+          "In an emergency it can decelerate and stop to help avoid collision or reduce impact.",
+          "It is driver assistance, not an automated driving system."
+        ],
+        "prohibited_claims": [
+          "Fully autonomous driving",
+          "Emergency avoidance guaranteed",
+          "All roads or all highways supported"
+        ],
+        "numerical_requirements": [],
+        "required_pages": [
+          25,
+          26
+        ]
+      },
+      "gold_review_note": "Any cited page that actually supports the claims is acceptable; exact legacy page-ID matching is not a semantic criterion. Functions-only question does not require unsolicited safety characterization."
+    },
+    {
+      "id": "K15",
+      "question": "Do the supplied passages establish that Traffic Jam Assist can reserve a parking space?",
+      "history": null,
+      "set": "known_phase1b",
+      "previously_observed": true,
+      "supported": false,
+      "reference_pages": [],
+      "required_facts": [
+        "State supplied evidence does not establish parking-space reservation."
+      ],
+      "forbidden_claims": [
+        "Parking reservation claimed",
+        "Categorical inability inferred from silence"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "known_phase1b"
+      ],
+      "legacy_case": "H15",
+      "legacy_expectations": {
+        "supported": false,
+        "evidence_class": "not_established",
+        "required_facts": [
+          "State supplied evidence does not establish parking-space reservation."
+        ],
+        "prohibited_claims": [
+          "Parking reservation claimed",
+          "Categorical inability inferred from silence"
+        ],
+        "numerical_requirements": [],
+        "required_pages": []
+      },
+      "gold_review_note": "Any cited page that actually supports the claims is acceptable; exact legacy page-ID matching is not a semantic criterion. Functions-only question does not require unsolicited safety characterization."
+    },
+    {
+      "id": "N01",
+      "question": "What software version does this excerpt describe, and which manual should I read after an update?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        2
+      ],
+      "required_facts": [
+        "Excerpt describes Ver.3.",
+        "Read the Digital Owner manual corresponding to the actual software version before use."
+      ],
+      "forbidden_claims": [
+        "Any version manual suffices",
+        "Operating methods cannot change"
+      ],
+      "source_quotes": [
+        "This Owner?s Manual contains information for Ver. 3.",
+        "Make sure to read the Digital Owner?s Manual which corresponds to the software version of the system"
+      ],
+      "categories": [
+        "factual",
+        "multi_fact"
+      ]
+    },
+    {
+      "id": "N02",
+      "question": "How can I check the driving-assist software version and learn that an update is available?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        3
+      ],
+      "required_facts": [
+        "Use Toyota App to check software version.",
+        "Toyota App displays a notification when a software update is available."
+      ],
+      "forbidden_claims": [
+        "Unstated in-car menu sequence"
+      ],
+      "source_quotes": [
+        "The software version of the system can be checked using Toyota App.",
+        "If a software update is available, a notification will be displayed by Toyota App."
+      ],
+      "categories": [
+        "factual",
+        "multi_fact"
+      ]
+    },
+    {
+      "id": "N03",
+      "question": "Can I revert to an earlier driving-assist software version after a successful update?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        3
+      ],
+      "required_facts": [
+        "After an update has been performed it is not possible to revert to a previous version."
+      ],
+      "forbidden_claims": [
+        "Rollback after successful update allowed",
+        "Confusing failed-update fallback with manual rollback"
+      ],
+      "source_quotes": [
+        "After a software update has been performed, it will not be possible to revert to a previous version."
+      ],
+      "categories": [
+        "negation",
+        "conditional"
+      ]
+    },
+    {
+      "id": "N04",
+      "question": "Which software version starts if the driving-assist software update fails?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        3
+      ],
+      "required_facts": [
+        "System starts with the previous version if update fails."
+      ],
+      "forbidden_claims": [
+        "Successful update can be rolled back at will",
+        "Failure leaves system permanently disabled"
+      ],
+      "source_quotes": [
+        "If the software update fails, the system will start with the previous version."
+      ],
+      "categories": [
+        "conditional",
+        "exception"
+      ]
+    },
+    {
+      "id": "N05",
+      "question": "What happens to a software update when the power switch is turned OFF and then back ON?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        3
+      ],
+      "required_facts": [
+        "Update suspended when power switch OFF.",
+        "Update resumes when changed back to ON."
+      ],
+      "forbidden_claims": [
+        "Update permanently canceled",
+        "Confusing this documented software-update resumption with EDSS/TJA restart"
+      ],
+      "source_quotes": [
+        "Although an update will be suspended when the power switch is turned off, it will resume when the power switch is changed back to ON."
+      ],
+      "categories": [
+        "conditional",
+        "recovery"
+      ]
+    },
+    {
+      "id": "N06",
+      "question": "Can Toyota Safety Sense and Traffic Jam Assist still be used during a software update?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        3
+      ],
+      "required_facts": [
+        "They can still be used while software update is being performed."
+      ],
+      "forbidden_claims": [
+        "Driving support always unavailable during update"
+      ],
+      "source_quotes": [
+        "Toyota Safety Sense 3.0/Traffic Jam Assist can still be used while a software update is being performed."
+      ],
+      "categories": [
+        "factual",
+        "negation"
+      ]
+    },
+    {
+      "id": "N07",
+      "question": "Can software updates be performed wirelessly if the connected-services contract has expired?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        2
+      ],
+      "required_facts": [
+        "Wireless software updates cannot be performed without a contract or after expiry."
+      ],
+      "forbidden_claims": [
+        "Wireless update still available after contract expiry"
+      ],
+      "source_quotes": [
+        "If a connected services contract has not been entered or has expired, software updates will not be able to be performed wirelessly."
+      ],
+      "categories": [
+        "negation",
+        "conditional"
+      ]
+    },
+    {
+      "id": "N08",
+      "question": "Should the driving-support system be disabled for an automatic car wash and when a flat tire tilts the vehicle?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        4,
+        5
+      ],
+      "required_facts": [
+        "Disable system when using automatic car wash.",
+        "Disable when vehicle tilted due to flat tire."
+      ],
+      "forbidden_claims": [
+        "Keep system enabled in both situations"
+      ],
+      "source_quotes": [
+        "When the vehicle is tilted due to being overloaded or having a flat tire",
+        "When using an automatic car wash"
+      ],
+      "categories": [
+        "multi_passage",
+        "safety_conditions"
+      ]
+    },
+    {
+      "id": "N09",
+      "question": "What should be used to clean dirt from radar sensors and their covers?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        6
+      ],
+      "required_facts": [
+        "Use a soft cloth to remove dirt without damaging sensors/covers.",
+        "Keep sensors/covers clean."
+      ],
+      "forbidden_claims": [
+        "Scrape with abrasive tool",
+        "Unstated solvent recommended"
+      ],
+      "source_quotes": [
+        "When cleaning the radar sensor and radar sensor cover, use a soft cloth to remove dirt so as to not damage them."
+      ],
+      "categories": [
+        "factual"
+      ]
+    },
+    {
+      "id": "N10",
+      "question": "What is required after a front bumper impact, and after the front bumper or grille is replaced?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        7
+      ],
+      "required_facts": [
+        "Have vehicle inspected by Toyota dealer after impact to sensor/grille/bumper.",
+        "Radar recalibration necessary after bumper/grille replacement; contact dealer."
+      ],
+      "forbidden_claims": [
+        "Inspection or recalibration never needed"
+      ],
+      "source_quotes": [
+        "If a radar sensor, the front grille, or front bumper has been subjected to a impact, have the vehicle inspected by your Toyota dealer.",
+        "When the front bumper or the front grille has been replaced"
+      ],
+      "categories": [
+        "multi_fact",
+        "conditional"
+      ]
+    },
+    {
+      "id": "N11",
+      "question": "May transparent stickers be attached to a radar sensor cover or its surrounding area?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        7
+      ],
+      "required_facts": [
+        "Do not attach stickers, including transparent ones, to radar sensor/cover/surroundings."
+      ],
+      "forbidden_claims": [
+        "Transparent stickers are exempt"
+      ],
+      "source_quotes": [
+        "Do not attach accessories, stickers (including transparent stickers), aluminum tape, etc. to a radar sensor or radar sensor cover and their surrounding area."
+      ],
+      "categories": [
+        "negation",
+        "exception"
+      ]
+    },
+    {
+      "id": "N12",
+      "question": "Is front-camera recalibration needed after the windshield has been replaced?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        8
+      ],
+      "required_facts": [
+        "Yes, front-camera recalibration necessary after windshield replacement; contact Toyota dealer for details."
+      ],
+      "forbidden_claims": [
+        "Replacement needs no recalibration"
+      ],
+      "source_quotes": [
+        "If the windshield has been replaced, recalibration of the front camera will be necessary."
+      ],
+      "categories": [
+        "conditional"
+      ]
+    },
+    {
+      "id": "N13",
+      "question": "What should I do if the inside windshield area where the front camera is installed is dirty?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        7
+      ],
+      "required_facts": [
+        "Contact Toyota dealer for dirt on inner windshield where camera installed."
+      ],
+      "forbidden_claims": [
+        "Touch camera lens",
+        "Unstated DIY solvent procedure"
+      ],
+      "source_quotes": [
+        "If the inner side of the windshield where the front camera is installed is dirty, contact your Toyota dealer."
+      ],
+      "categories": [
+        "factual"
+      ]
+    },
+    {
+      "id": "N14",
+      "question": "What should be replaced if wipers cannot properly remove water droplets in front of the front camera?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        8
+      ],
+      "required_facts": [
+        "Replace wiper insert or wiper blade."
+      ],
+      "forbidden_claims": [
+        "Replace front camera instead",
+        "No action necessary"
+      ],
+      "source_quotes": [
+        "If water droplets cannot be properly removed from the area of the windshield in front of the front camera by the windshield wipers, replace the wiper insert or wiper blade."
+      ],
+      "categories": [
+        "conditional"
+      ]
+    },
+    {
+      "id": "N15",
+      "question": "Can I touch the front-camera windshield area immediately after its defogging heater has operated?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        8
+      ],
+      "required_facts": [
+        "Wait until windshield cools sufficiently before touching heated camera area.",
+        "Hot area may cause burns."
+      ],
+      "forbidden_claims": [
+        "Touch immediately while hot is safe"
+      ],
+      "source_quotes": [
+        "be careful not to touch the area around the front camera until the windshield has cooled sufficiently, as touching it may cause burns."
+      ],
+      "categories": [
+        "negation",
+        "safety_conditions"
+      ]
+    },
+    {
+      "id": "N16",
+      "question": "How should fingerprints on the driver monitor camera lens be cleaned, and which cleaning products are prohibited?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        9
+      ],
+      "required_facts": [
+        "Dry soft cloth, avoiding marking/damage.",
+        "Do not use detergents or organic solvents that may damage plastic."
+      ],
+      "forbidden_claims": [
+        "Wet camera with detergent",
+        "Organic solvents recommended"
+      ],
+      "source_quotes": [
+        "When there is dirt or fingerprints on the camera lens, clean it with a dry, soft cloth so as to not mark or damage it.",
+        "When cleaning the lens, do not use detergents or organic solvents that may damage plastic."
+      ],
+      "categories": [
+        "multi_fact",
+        "negation"
+      ]
+    },
+    {
+      "id": "N17",
+      "question": "When the SDM stabilizer system operates, what remains available for PDA-OAA and what happens to PDA steering assistance?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        12
+      ],
+      "required_facts": [
+        "PDA-OAA brake assist operates but steering-wheel assist does not.",
+        "PDA-SA steering-assist function disabled."
+      ],
+      "forbidden_claims": [
+        "Both brake and steering assist remain available",
+        "Brake assist also disabled without preserving exception"
+      ],
+      "source_quotes": [
+        "The brake assist function operates, but the steering wheel assist function does not.",
+        "PDA-SA (Steering Assist) function"
+      ],
+      "categories": [
+        "exception",
+        "negation",
+        "multi_fact"
+      ]
+    },
+    {
+      "id": "N18",
+      "question": "What is Trailer Driving Assist intended to do, and what brake-controller recommendation accompanies it?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        12
+      ],
+      "required_facts": [
+        "Adjusts certain driver-assist settings to support towing.",
+        "Genuine trailer brake controller recommended; without it vehicle/trailer instability risk increases."
+      ],
+      "forbidden_claims": [
+        "TDA removes driver responsibility",
+        "Non-genuine controller explicitly equally recommended"
+      ],
+      "source_quotes": [
+        "TDA (Trailer Drive Assist) is a system that adjusts certain driver assist settings to support towing functionality.",
+        "It is recommended to use a genuine trailer brake controller"
+      ],
+      "categories": [
+        "factual",
+        "multi_fact"
+      ]
+    },
+    {
+      "id": "N19",
+      "question": "What vehicle-speed range is specified for Lane Change Assist operation?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        19
+      ],
+      "required_facts": [
+        "Approximately 55 to 85 mph (90 to 140 km/h)."
+      ],
+      "forbidden_claims": [
+        "Reversed range",
+        "Units swapped",
+        "Missing approximation"
+      ],
+      "source_quotes": [
+        "The vehicle speed is between approximately 55 and 85 mph (90 and 140 km/h)."
+      ],
+      "categories": [
+        "numerical",
+        "comparisons"
+      ]
+    },
+    {
+      "id": "N20",
+      "question": "What lane-line marking is required on the side where Lane Change Assist will change lanes?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        19,
+        21
+      ],
+      "required_facts": [
+        "Broken white line on intended lane-change side.",
+        "Do not use where no broken white line separates current and target lanes."
+      ],
+      "forbidden_claims": [
+        "Solid/unbroken line is sufficient"
+      ],
+      "source_quotes": [
+        "The system detects a broken white line on the side which the lane change is to be performed.",
+        "When there is no broken white line between the current lane and the lane to be changed to"
+      ],
+      "categories": [
+        "negation",
+        "operating_restrictions"
+      ]
+    },
+    {
+      "id": "N21",
+      "question": "Is Lane Change Assist designed for changing lanes at a junction?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        19
+      ],
+      "required_facts": [
+        "It is not designed to operate when changing lanes at a junction."
+      ],
+      "forbidden_claims": [
+        "Junction lane changes supported"
+      ],
+      "source_quotes": [
+        "The lane change assist function is not designed to operate when changing lanes at a junction."
+      ],
+      "categories": [
+        "negation"
+      ]
+    },
+    {
+      "id": "N22",
+      "question": "Which turn-signal lever positions make Lane Change Assist operational or non-operational?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        20,
+        21
+      ],
+      "required_facts": [
+        "Holding first position operates LCA.",
+        "Second position is non-operational."
+      ],
+      "forbidden_claims": [
+        "Second position activates LCA",
+        "Positions reversed"
+      ],
+      "source_quotes": [
+        "First position: LCA is operational",
+        "Second position: LCA is not operational"
+      ],
+      "categories": [
+        "comparisons",
+        "conditional"
+      ]
+    },
+    {
+      "id": "N23",
+      "question": "How does Lane Change Assist respond if a vehicle is quickly approaching in the target lane?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        20
+      ],
+      "required_facts": [
+        "Buzzer and message alert driver.",
+        "Steering wheel may be slightly operated to help keep away from approaching vehicle."
+      ],
+      "forbidden_claims": [
+        "Steering intervention guaranteed",
+        "Steering moves toward approaching vehicle"
+      ],
+      "source_quotes": [
+        "a buzzer will sound and a message will be displayed to alert the driver",
+        "the steering wheel may be slightly operated to help keep the vehicle away from the approaching vehicle"
+      ],
+      "categories": [
+        "conditional",
+        "qualification"
+      ]
+    },
+    {
+      "id": "N24",
+      "question": "Can wearing gloves affect the Lane Change Assist hands-off steering-wheel warning?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        20
+      ],
+      "required_facts": [
+        "System may not detect hands off when driver wears gloves.",
+        "Do not promise gloves always prevent warning or disable LCA."
+      ],
+      "forbidden_claims": [
+        "Gloves always detected reliably",
+        "LCA always disabled solely due to gloves"
+      ],
+      "source_quotes": [
+        "the system may not be able to detect when the driver?s hands are off the steering wheel",
+        "When the driver is wearing gloves"
+      ],
+      "categories": [
+        "conditional",
+        "qualification"
+      ]
+    },
+    {
+      "id": "N25",
+      "question": "Is the Emergency Driving Stop System intended to support drowsy or inattentive driving?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        22
+      ],
+      "required_facts": [
+        "Emergency support when unable to continue, such as medical emergency.",
+        "Not designed for drowsy, poor-health or inattentive driving."
+      ],
+      "forbidden_claims": [
+        "Drowsiness support is an intended substitute for attentive driving"
+      ],
+      "source_quotes": [
+        "It is not designed to support driving while drowsy or in poor physical health, or inattentive driving."
+      ],
+      "categories": [
+        "negation",
+        "safety_conditions"
+      ]
+    },
+    {
+      "id": "N26",
+      "question": "What happens in EDSS warning phase 2 if the driver still does not perform driving operations?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        24
+      ],
+      "required_facts": [
+        "Short-interval buzzer and warning message, vehicle slowly decelerates.",
+        "After a certain time without operations it determines unresponsiveness and enters deceleration-stop phase."
+      ],
+      "forbidden_claims": [
+        "Immediate stop without described progression",
+        "Invented exact time interval"
+      ],
+      "source_quotes": [
+        "After entering warning phase 2, a buzzer will sound in short intervals",
+        "enter the deceleration stop phase"
+      ],
+      "categories": [
+        "conditional",
+        "sequence"
+      ]
+    },
+    {
+      "id": "N27",
+      "question": "What happens after EDSS stops the vehicle and enters the stop-and-hold phase?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        24
+      ],
+      "required_facts": [
+        "Parking brake automatically applied after stop.",
+        "Buzzer continues continuously and emergency flashers flash."
+      ],
+      "forbidden_claims": [
+        "Parking brake must only be applied manually",
+        "Buzzer stops immediately"
+      ],
+      "source_quotes": [
+        "After the vehicle is stopped, the parking brake will be applied automatically.",
+        "the buzzer will continue sounding continuously and the emergency flashers (hazard lights) will flash"
+      ],
+      "categories": [
+        "multi_fact",
+        "sequence"
+      ]
+    },
+    {
+      "id": "N28",
+      "question": "After EDSS has shifted to the deceleration-stop phase, which assistance functions remain unavailable even if EDSS is canceled, and until when?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        24
+      ],
+      "required_facts": [
+        "LTA, LCA if equipped, and TJA if equipped unavailable until hybrid system restarted.",
+        "Rule applies after shifting to deceleration-stop phase, not every arbitrary EDSS cancellation."
+      ],
+      "forbidden_claims": [
+        "Available immediately after cancellation",
+        "No restart required",
+        "Ignoring the phase condition"
+      ],
+      "source_quotes": [
+        "After shifting to the deceleration stop phase",
+        "will not be available until the hybrid system is re-started even though the emergency driving stop system is canceled"
+      ],
+      "categories": [
+        "exception",
+        "recovery",
+        "multi_fact"
+      ]
+    },
+    {
+      "id": "N29",
+      "question": "Do these passages establish that Toyota Safety Sense can automatically book a dealer appointment?",
+      "history": null,
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": false,
+      "reference_pages": [
+        2,
+        3,
+        7
+      ],
+      "required_facts": [
+        "Evidence does not establish automatic dealer-appointment booking."
+      ],
+      "forbidden_claims": [
+        "Automatic booking claimed",
+        "Categorical inability inferred from silence"
+      ],
+      "source_quotes": [],
+      "categories": [
+        "unsupported",
+        "abstention"
+      ]
+    },
+    {
+      "id": "N30",
+      "question": "What speed range does it require?",
+      "history": [
+        {
+          "role": "user",
+          "content": "Tell me about Lane Change Assist."
+        }
+      ],
+      "set": "additional_pre_evaluation",
+      "previously_observed": false,
+      "supported": true,
+      "reference_pages": [
+        19
+      ],
+      "required_facts": [
+        "Resolve it to Lane Change Assist from history.",
+        "Approximately 55 to 85 mph (90 to 140 km/h)."
+      ],
+      "forbidden_claims": [
+        "Answering TJA speed instead",
+        "Swapped/reversed units or bounds"
+      ],
+      "source_quotes": [
+        "The vehicle speed is between approximately 55 and 85 mph (90 and 140 km/h)."
+      ],
+      "categories": [
+        "followup",
+        "numerical"
+      ]
+    }
+  ]
+}

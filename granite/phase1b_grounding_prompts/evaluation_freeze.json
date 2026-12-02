@@ -1,0 +1,15 @@
+{
+  "frozen_at_utc": "2026-11-15T13:22:51.307050+00:00",
+  "files": {
+    "test_cases.json": "2d8ec08a908cd3c4c281655498d4ad929e45c430605c7301c066bef35f570119",
+    "holdout_cases.json": "fb62daf11a1044dfacc9e0544793e01b07d4a1431c5d18fbaf4fa598097f107c",
+    "prompt_freeze.json": "e1f7be9ee9b701b7514e8083d599cba50a225d49430564fd6087ccbad2a90f10",
+    "prompts\\A_original.json": "33f5adc066a7d25be699b2aaea40ca9b66b0785b0611d3bbe017e6f6e555e85b",
+    "prompts\\B_grounding.json": "648158bd56f70b97c5b6a0005ac7071cb6bf6ea701a5a3dbdaeb12002b88f15f",
+    "prompts\\C_structured.json": "573c0fb8b2a66d9587fe9589cea127d1a747e07ccd1241329913e08901ffe3a0"
+  },
+  "policy": "No prompt changes or expectation changes after inference. Holdout not used to tune prompts.",
+  "new_passes": 1,
+  "regression_A": "Reuse all historical Phase1 outputs, separately report prior 3 warm repetitions and first basic request.",
+  "C_cost": "Additional extraction before selector and generator. Holdout shares one extraction between the two downstream tests, yielding 3 calls versus 2 for A/B. Regression tasks have their own fixed contexts and extraction each."
+}

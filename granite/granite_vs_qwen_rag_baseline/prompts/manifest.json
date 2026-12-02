@@ -1,0 +1,10 @@
+{
+  "A_original.json": {
+    "sha256": "27d6f6ea1a0c93f999f3edc02a3b54b83d8bd64a367c6e420a81a89916a53755",
+    "source": "active notebook selector/generator literals"
+  },
+  "B_grounding.json": {
+    "sha256": "648158bd56f70b97c5b6a0005ac7071cb6bf6ea701a5a3dbdaeb12002b88f15f",
+    "source": "Phase1B frozen B grounding prompts"
+  }
+}

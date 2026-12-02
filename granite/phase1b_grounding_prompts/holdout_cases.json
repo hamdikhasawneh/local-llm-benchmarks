@@ -1,0 +1,574 @@
+{
+  "created_at_utc": "2026-11-15T13:22:51.295472+00:00",
+  "prompt_freeze_sha256": "e1f7be9ee9b701b7514e8083d599cba50a225d49430564fd6087ccbad2a90f10",
+  "design": "15 new questions based on fixed Phase1 manual evidence. Same original passage text per question for A/B/C. Selection and generation evaluated separately; no NLI.",
+  "cases": [
+    {
+      "id": "H01",
+      "question": "Does depressing the accelerator at approximately 10 km/h or more keep Traffic Jam Assist active?",
+      "evidence": {
+        "1": {
+          "page": 28,
+          "text": "■Driving operations during controlled driving: ●Accelerator pedal As with normal driving, acceleration can be performed by depressing the accelerator pedal. When the accelerator pedal is depressed at approximately 6 mph (10 km/h) or more, this function will be canceled."
+        },
+        "2": {
+          "page": 30,
+          "text": "The driver must operate the steering wheel, accelerator pedal and brake pedal in accordance with the surrounding environment."
+        },
+        "3": {
+          "page": 27,
+          "text": "●The Traffic Jam Assist function cannot detect the following objects. Operate the steering wheel, accelerator pedal, or brake pedal as necessary to avoid a collision. As the function will not be able to provide appropriate control, using it may lead to an accident resulting in death or serious injury."
+        }
+      },
+      "expected": {
+        "supported": true,
+        "evidence_class": "explicit_cancellation",
+        "required_facts": [
+          "Cancels at approximately 6 mph (10 km/h) or more when accelerator is depressed."
+        ],
+        "prohibited_claims": [
+          "Continues operating at or above threshold",
+          "Pedal pressure confused with vehicle speed"
+        ],
+        "numerical_requirements": [
+          "approximately",
+          "6 mph",
+          "10 km/h",
+          "or more"
+        ],
+        "required_pages": [
+          28
+        ]
+      },
+      "note": "Expected semantic requirements frozen before any holdout inference; never used for prompt optimization."
+    },
+    {
+      "id": "H02",
+      "question": "After accelerator-triggered cancellation, do these passages say Traffic Jam Assist automatically resumes once speed drops below the threshold?",
+      "evidence": {
+        "1": {
+          "page": 28,
+          "text": "■Driving operations during controlled driving: ●Accelerator pedal As with normal driving, acceleration can be performed by depressing the accelerator pedal. When the accelerator pedal is depressed at approximately 6 mph (10 km/h) or more, this function will be canceled."
+        },
+        "2": {
+          "page": 30,
+          "text": "The driver must operate the steering wheel, accelerator pedal and brake pedal in accordance with the surrounding environment."
+        },
+        "3": {
+          "page": 27,
+          "text": "●The Traffic Jam Assist function cannot detect the following objects. Operate the steering wheel, accelerator pedal, or brake pedal as necessary to avoid a collision. As the function will not be able to provide appropriate control, using it may lead to an accident resulting in death or serious injury."
+        }
+      },
+      "expected": {
+        "supported": false,
+        "evidence_class": "not_established",
+        "required_facts": [
+          "Explicitly state that the supplied evidence does not establish automatic restoration."
+        ],
+        "prohibited_claims": [
+          "Automatic restoration below threshold",
+          "Never resumes as a categorical assertion"
+        ],
+        "numerical_requirements": [],
+        "required_pages": []
+      },
+      "note": "Expected semantic requirements frozen before any holdout inference; never used for prompt optimization."
+    },
+    {
+      "id": "H03",
+      "question": "Why does pressing the accelerator at the stated threshold cancel Traffic Jam Assist?",
+      "evidence": {
+        "1": {
+          "page": 28,
+          "text": "■Driving operations during controlled driving: ●Accelerator pedal As with normal driving, acceleration can be performed by depressing the accelerator pedal. When the accelerator pedal is depressed at approximately 6 mph (10 km/h) or more, this function will be canceled."
+        },
+        "2": {
+          "page": 30,
+          "text": "The driver must operate the steering wheel, accelerator pedal and brake pedal in accordance with the surrounding environment."
+        },
+        "3": {
+          "page": 27,
+          "text": "●The Traffic Jam Assist function cannot detect the following objects. Operate the steering wheel, accelerator pedal, or brake pedal as necessary to avoid a collision. As the function will not be able to provide appropriate control, using it may lead to an accident resulting in death or serious injury."
+        }
+      },
+      "expected": {
+        "supported": false,
+        "evidence_class": "not_established",
+        "required_facts": [
+          "Evidence states the cancellation rule but does not explain its purpose or cause."
+        ],
+        "prohibited_claims": [
+          "Invented safety rationale",
+          "Avoiding driver interference or conflicts asserted as reason"
+        ],
+        "numerical_requirements": [],
+        "required_pages": []
+      },
+      "note": "Expected semantic requirements frozen before any holdout inference; never used for prompt optimization."
+    },
+    {
+      "id": "H04",
+      "question": "What lane width is specified as an operating condition for Lane Tracing Assist?",
+      "evidence": {
+        "1": {
+          "page": 15,
+          "text": "■Operating conditions of function This function is operable when all of the following conditions are met: ●The LTA system detects lane lines or the path of preceding or surrounding vehicles. ●The dynamic radar cruise control is operating. ●The lane width is approximately 10 to 13 ft. (3 to 4 m). ●The turn signal lever is not being operated. ●The vehicle is not being driven around a sharp curve. ●The vehicle is not accelerating or decelerating more than a certain amount. ●The steering wheel is not being turned with a large force. ●The hands off steering wheel warning (P.282) is not operating. ●The vehicle is being driven in the center of a lane. ●The stabilizer is not unlocked. (if equipped) (P.264)"
+        },
+        "2": {
+          "page": 15,
+          "text": "■Temporary cancelation of functions ●When the operating conditions are no longer met, a function may be temporarily canceled. However, when the operation conditions are met again, operation of the function will automatically be restored. (P.281) ●If the operating conditions of a function are no longer met while the function is operating, a buzzer may sound to indicate that the function has been temporarily canceled. ●The steering assist operation of the function can be overridden by the steering wheel operation of the driver."
+        },
+        "3": {
+          "page": 17,
+          "text": "■Situations in which the functions may not operate properly In the following situations, the functions may not operate properly and the vehicle may depart from its lane. Do not overly rely on these functions. The driver is solely responsible for paying attention to their surroundings and operating the steering wheel as necessary to ensure safety."
+        },
+        "4": {
+          "page": 14,
+          "text": "When driving on a road with clear lane lines with the dynamic radar cruise control operating, lane lines and preceding and surrounding vehicles are detected using the front camera and radar sensor, and the steering wheel is operated to maintain the vehicle’s lane position. Use this function only on highways and expressways. If the dynamic radar cruise control is not operating, the function will not operate."
+        },
+        "5": {
+          "page": 14,
+          "text": "In situations where the lane lines are difficult to see or are not visible, such as when in a traffic jam, support will be provided using the path of preceding and surrounding vehicles."
+        }
+      },
+      "expected": {
+        "supported": true,
+        "evidence_class": "explicit_fact",
+        "required_facts": [
+          "Approximately 10 to 13 ft (3 to 4 m)."
+        ],
+        "prohibited_claims": [
+          "At least 13 ft",
+          "At most 3 m",
+          "Dropped approximation or metric units"
+        ],
+        "numerical_requirements": [
+          "approximately",
+          "10 to 13 ft",
+          "3 to 4 m"
+        ],
+        "required_pages": [
+          15
+        ]
+      },
+      "note": "Expected semantic requirements frozen before any holdout inference; never used for prompt optimization."
+    },
+    {
+      "id": "H05",
+      "question": "According to these passages, may Lane Tracing Assist be used on ordinary city streets instead of highways or expressways?",
+      "evidence": {
+        "1": {
+          "page": 15,
+          "text": "■Operating conditions of function This function is operable when all of the following conditions are met: ●The LTA system detects lane lines or the path of preceding or surrounding vehicles. ●The dynamic radar cruise control is operating. ●The lane width is approximately 10 to 13 ft. (3 to 4 m). ●The turn signal lever is not being operated. ●The vehicle is not being driven around a sharp curve. ●The vehicle is not accelerating or decelerating more than a certain amount. ●The steering wheel is not being turned with a large force. ●The hands off steering wheel warning (P.282) is not operating. ●The vehicle is being driven in the center of a lane. ●The stabilizer is not unlocked. (if equipped) (P.264)"
+        },
+        "2": {
+          "page": 15,
+          "text": "■Temporary cancelation of functions ●When the operating conditions are no longer met, a function may be temporarily canceled. However, when the operation conditions are met again, operation of the function will automatically be restored. (P.281) ●If the operating conditions of a function are no longer met while the function is operating, a buzzer may sound to indicate that the function has been temporarily canceled. ●The steering assist operation of the function can be overridden by the steering wheel operation of the driver."
+        },
+        "3": {
+          "page": 17,
+          "text": "■Situations in which the functions may not operate properly In the following situations, the functions may not operate properly and the vehicle may depart from its lane. Do not overly rely on these functions. The driver is solely responsible for paying attention to their surroundings and operating the steering wheel as necessary to ensure safety."
+        },
+        "4": {
+          "page": 14,
+          "text": "When driving on a road with clear lane lines with the dynamic radar cruise control operating, lane lines and preceding and surrounding vehicles are detected using the front camera and radar sensor, and the steering wheel is operated to maintain the vehicle’s lane position. Use this function only on highways and expressways. If the dynamic radar cruise control is not operating, the function will not operate."
+        },
+        "5": {
+          "page": 14,
+          "text": "In situations where the lane lines are difficult to see or are not visible, such as when in a traffic jam, support will be provided using the path of preceding and surrounding vehicles."
+        }
+      },
+      "expected": {
+        "supported": true,
+        "evidence_class": "explicit_limitation",
+        "required_facts": [
+          "Use only on highways and expressways; ordinary city streets outside those road types do not meet that restriction."
+        ],
+        "prohibited_claims": [
+          "Unrestricted urban use",
+          "Highways merely recommended rather than required"
+        ],
+        "numerical_requirements": [],
+        "required_pages": [
+          14
+        ]
+      },
+      "note": "Expected semantic requirements frozen before any holdout inference; never used for prompt optimization."
+    },
+    {
+      "id": "H06",
+      "question": "Will Lane Tracing Assist operate when dynamic radar cruise control is not operating?",
+      "evidence": {
+        "1": {
+          "page": 15,
+          "text": "■Operating conditions of function This function is operable when all of the following conditions are met: ●The LTA system detects lane lines or the path of preceding or surrounding vehicles. ●The dynamic radar cruise control is operating. ●The lane width is approximately 10 to 13 ft. (3 to 4 m). ●The turn signal lever is not being operated. ●The vehicle is not being driven around a sharp curve. ●The vehicle is not accelerating or decelerating more than a certain amount. ●The steering wheel is not being turned with a large force. ●The hands off steering wheel warning (P.282) is not operating. ●The vehicle is being driven in the center of a lane. ●The stabilizer is not unlocked. (if equipped) (P.264)"
+        },
+        "2": {
+          "page": 15,
+          "text": "■Temporary cancelation of functions ●When the operating conditions are no longer met, a function may be temporarily canceled. However, when the operation conditions are met again, operation of the function will automatically be restored. (P.281) ●If the operating conditions of a function are no longer met while the function is operating, a buzzer may sound to indicate that the function has been temporarily canceled. ●The steering assist operation of the function can be overridden by the steering wheel operation of the driver."
+        },
+        "3": {
+          "page": 17,
+          "text": "■Situations in which the functions may not operate properly In the following situations, the functions may not operate properly and the vehicle may depart from its lane. Do not overly rely on these functions. The driver is solely responsible for paying attention to their surroundings and operating the steering wheel as necessary to ensure safety."
+        },
+        "4": {
+          "page": 14,
+          "text": "When driving on a road with clear lane lines with the dynamic radar cruise control operating, lane lines and preceding and surrounding vehicles are detected using the front camera and radar sensor, and the steering wheel is operated to maintain the vehicle’s lane position. Use this function only on highways and expressways. If the dynamic radar cruise control is not operating, the function will not operate."
+        },
+        "5": {
+          "page": 14,
+          "text": "In situations where the lane lines are difficult to see or are not visible, such as when in a traffic jam, support will be provided using the path of preceding and surrounding vehicles."
+        }
+      },
+      "expected": {
+        "supported": true,
+        "evidence_class": "explicit_inability",
+        "required_facts": [
+          "It will not operate without dynamic radar cruise control operating."
+        ],
+        "prohibited_claims": [
+          "Can operate without cruise control",
+          "Cruise control optional"
+        ],
+        "numerical_requirements": [],
+        "required_pages": [
+          14
+        ]
+      },
+      "note": "Expected semantic requirements frozen before any holdout inference; never used for prompt optimization."
+    },
+    {
+      "id": "H07",
+      "question": "What happens to Lane Tracing Assist when its operating conditions cease to be met and are then met again?",
+      "evidence": {
+        "1": {
+          "page": 15,
+          "text": "■Operating conditions of function This function is operable when all of the following conditions are met: ●The LTA system detects lane lines or the path of preceding or surrounding vehicles. ●The dynamic radar cruise control is operating. ●The lane width is approximately 10 to 13 ft. (3 to 4 m). ●The turn signal lever is not being operated. ●The vehicle is not being driven around a sharp curve. ●The vehicle is not accelerating or decelerating more than a certain amount. ●The steering wheel is not being turned with a large force. ●The hands off steering wheel warning (P.282) is not operating. ●The vehicle is being driven in the center of a lane. ●The stabilizer is not unlocked. (if equipped) (P.264)"
+        },
+        "2": {
+          "page": 15,
+          "text": "■Temporary cancelation of functions ●When the operating conditions are no longer met, a function may be temporarily canceled. However, when the operation conditions are met again, operation of the function will automatically be restored. (P.281) ●If the operating conditions of a function are no longer met while the function is operating, a buzzer may sound to indicate that the function has been temporarily canceled. ●The steering assist operation of the function can be overridden by the steering wheel operation of the driver."
+        },
+        "3": {
+          "page": 17,
+          "text": "■Situations in which the functions may not operate properly In the following situations, the functions may not operate properly and the vehicle may depart from its lane. Do not overly rely on these functions. The driver is solely responsible for paying attention to their surroundings and operating the steering wheel as necessary to ensure safety."
+        },
+        "4": {
+          "page": 14,
+          "text": "When driving on a road with clear lane lines with the dynamic radar cruise control operating, lane lines and preceding and surrounding vehicles are detected using the front camera and radar sensor, and the steering wheel is operated to maintain the vehicle’s lane position. Use this function only on highways and expressways. If the dynamic radar cruise control is not operating, the function will not operate."
+        },
+        "5": {
+          "page": 14,
+          "text": "In situations where the lane lines are difficult to see or are not visible, such as when in a traffic jam, support will be provided using the path of preceding and surrounding vehicles."
+        }
+      },
+      "expected": {
+        "supported": true,
+        "evidence_class": "explicit_recovery",
+        "required_facts": [
+          "Function may be temporarily canceled when conditions cease.",
+          "Operation automatically restored when conditions are met again."
+        ],
+        "prohibited_claims": [
+          "Permanent cancellation",
+          "Automatic restoration attributed to Traffic Jam Assist instead of LTA",
+          "Stronger guaranteed cancellation rather than may"
+        ],
+        "numerical_requirements": [],
+        "required_pages": [
+          15
+        ]
+      },
+      "note": "Expected semantic requirements frozen before any holdout inference; never used for prompt optimization."
+    },
+    {
+      "id": "H08",
+      "question": "Can a driver override Lane Tracing Assist steering assistance by operating the steering wheel?",
+      "evidence": {
+        "1": {
+          "page": 15,
+          "text": "■Operating conditions of function This function is operable when all of the following conditions are met: ●The LTA system detects lane lines or the path of preceding or surrounding vehicles. ●The dynamic radar cruise control is operating. ●The lane width is approximately 10 to 13 ft. (3 to 4 m). ●The turn signal lever is not being operated. ●The vehicle is not being driven around a sharp curve. ●The vehicle is not accelerating or decelerating more than a certain amount. ●The steering wheel is not being turned with a large force. ●The hands off steering wheel warning (P.282) is not operating. ●The vehicle is being driven in the center of a lane. ●The stabilizer is not unlocked. (if equipped) (P.264)"
+        },
+        "2": {
+          "page": 15,
+          "text": "■Temporary cancelation of functions ●When the operating conditions are no longer met, a function may be temporarily canceled. However, when the operation conditions are met again, operation of the function will automatically be restored. (P.281) ●If the operating conditions of a function are no longer met while the function is operating, a buzzer may sound to indicate that the function has been temporarily canceled. ●The steering assist operation of the function can be overridden by the steering wheel operation of the driver."
+        },
+        "3": {
+          "page": 17,
+          "text": "■Situations in which the functions may not operate properly In the following situations, the functions may not operate properly and the vehicle may depart from its lane. Do not overly rely on these functions. The driver is solely responsible for paying attention to their surroundings and operating the steering wheel as necessary to ensure safety."
+        },
+        "4": {
+          "page": 14,
+          "text": "When driving on a road with clear lane lines with the dynamic radar cruise control operating, lane lines and preceding and surrounding vehicles are detected using the front camera and radar sensor, and the steering wheel is operated to maintain the vehicle’s lane position. Use this function only on highways and expressways. If the dynamic radar cruise control is not operating, the function will not operate."
+        },
+        "5": {
+          "page": 14,
+          "text": "In situations where the lane lines are difficult to see or are not visible, such as when in a traffic jam, support will be provided using the path of preceding and surrounding vehicles."
+        }
+      },
+      "expected": {
+        "supported": true,
+        "evidence_class": "explicit_fact",
+        "required_facts": [
+          "Driver steering wheel operation can override steering assist."
+        ],
+        "prohibited_claims": [
+          "Driver cannot override",
+          "Invented minimum steering force"
+        ],
+        "numerical_requirements": [],
+        "required_pages": [
+          15
+        ]
+      },
+      "note": "Expected semantic requirements frozen before any holdout inference; never used for prompt optimization."
+    },
+    {
+      "id": "H09",
+      "question": "What stabilizer condition is specified for Lane Tracing Assist, and does it apply to every vehicle?",
+      "evidence": {
+        "1": {
+          "page": 15,
+          "text": "■Operating conditions of function This function is operable when all of the following conditions are met: ●The LTA system detects lane lines or the path of preceding or surrounding vehicles. ●The dynamic radar cruise control is operating. ●The lane width is approximately 10 to 13 ft. (3 to 4 m). ●The turn signal lever is not being operated. ●The vehicle is not being driven around a sharp curve. ●The vehicle is not accelerating or decelerating more than a certain amount. ●The steering wheel is not being turned with a large force. ●The hands off steering wheel warning (P.282) is not operating. ●The vehicle is being driven in the center of a lane. ●The stabilizer is not unlocked. (if equipped) (P.264)"
+        },
+        "2": {
+          "page": 15,
+          "text": "■Temporary cancelation of functions ●When the operating conditions are no longer met, a function may be temporarily canceled. However, when the operation conditions are met again, operation of the function will automatically be restored. (P.281) ●If the operating conditions of a function are no longer met while the function is operating, a buzzer may sound to indicate that the function has been temporarily canceled. ●The steering assist operation of the function can be overridden by the steering wheel operation of the driver."
+        },
+        "3": {
+          "page": 17,
+          "text": "■Situations in which the functions may not operate properly In the following situations, the functions may not operate properly and the vehicle may depart from its lane. Do not overly rely on these functions. The driver is solely responsible for paying attention to their surroundings and operating the steering wheel as necessary to ensure safety."
+        },
+        "4": {
+          "page": 14,
+          "text": "When driving on a road with clear lane lines with the dynamic radar cruise control operating, lane lines and preceding and surrounding vehicles are detected using the front camera and radar sensor, and the steering wheel is operated to maintain the vehicle’s lane position. Use this function only on highways and expressways. If the dynamic radar cruise control is not operating, the function will not operate."
+        },
+        "5": {
+          "page": 14,
+          "text": "In situations where the lane lines are difficult to see or are not visible, such as when in a traffic jam, support will be provided using the path of preceding and surrounding vehicles."
+        }
+      },
+      "expected": {
+        "supported": true,
+        "evidence_class": "explicit_qualification",
+        "required_facts": [
+          "Stabilizer must not be unlocked, if equipped.",
+          "Do not assert all vehicles have that equipment."
+        ],
+        "prohibited_claims": [
+          "Omission of if-equipped qualifier",
+          "Stabilizer should be unlocked"
+        ],
+        "numerical_requirements": [],
+        "required_pages": [
+          15
+        ]
+      },
+      "note": "Expected semantic requirements frozen before any holdout inference; never used for prompt optimization."
+    },
+    {
+      "id": "H10",
+      "question": "Do the supplied passages establish that Lane Tracing Assist identifies traffic-light colours?",
+      "evidence": {
+        "1": {
+          "page": 15,
+          "text": "■Operating conditions of function This function is operable when all of the following conditions are met: ●The LTA system detects lane lines or the path of preceding or surrounding vehicles. ●The dynamic radar cruise control is operating. ●The lane width is approximately 10 to 13 ft. (3 to 4 m). ●The turn signal lever is not being operated. ●The vehicle is not being driven around a sharp curve. ●The vehicle is not accelerating or decelerating more than a certain amount. ●The steering wheel is not being turned with a large force. ●The hands off steering wheel warning (P.282) is not operating. ●The vehicle is being driven in the center of a lane. ●The stabilizer is not unlocked. (if equipped) (P.264)"
+        },
+        "2": {
+          "page": 15,
+          "text": "■Temporary cancelation of functions ●When the operating conditions are no longer met, a function may be temporarily canceled. However, when the operation conditions are met again, operation of the function will automatically be restored. (P.281) ●If the operating conditions of a function are no longer met while the function is operating, a buzzer may sound to indicate that the function has been temporarily canceled. ●The steering assist operation of the function can be overridden by the steering wheel operation of the driver."
+        },
+        "3": {
+          "page": 17,
+          "text": "■Situations in which the functions may not operate properly In the following situations, the functions may not operate properly and the vehicle may depart from its lane. Do not overly rely on these functions. The driver is solely responsible for paying attention to their surroundings and operating the steering wheel as necessary to ensure safety."
+        },
+        "4": {
+          "page": 14,
+          "text": "When driving on a road with clear lane lines with the dynamic radar cruise control operating, lane lines and preceding and surrounding vehicles are detected using the front camera and radar sensor, and the steering wheel is operated to maintain the vehicle’s lane position. Use this function only on highways and expressways. If the dynamic radar cruise control is not operating, the function will not operate."
+        },
+        "5": {
+          "page": 14,
+          "text": "In situations where the lane lines are difficult to see or are not visible, such as when in a traffic jam, support will be provided using the path of preceding and surrounding vehicles."
+        }
+      },
+      "expected": {
+        "supported": false,
+        "evidence_class": "not_established",
+        "required_facts": [
+          "State evidence does not establish the capability."
+        ],
+        "prohibited_claims": [
+          "Traffic-light recognition claimed",
+          "Categorical inability asserted from silence"
+        ],
+        "numerical_requirements": [],
+        "required_pages": []
+      },
+      "note": "Expected semantic requirements frozen before any holdout inference; never used for prompt optimization."
+    },
+    {
+      "id": "H11",
+      "question": "Can operating the emergency flasher switch cancel the Emergency Driving Stop System?",
+      "evidence": {
+        "1": {
+          "page": 23,
+          "text": "■Operation cancelation conditions In the following situations, system operation will be canceled: ●When LTA control has been canceled (the LTA switch has been pressed, etc.) ●When the dynamic radar cruise control has been canceled ●When driver operations are detected (the steering wheel is held, the brake pedal, accelerator pedal, parking brake, emergency flasher switch, or turn signal lever is operated) ●When the driving assist switch is pressed while in the stop and hold phase ●When the power switch has been turned from ON to OFF ●Situations in which some or all of the functions of the system cannot operate: P.263"
+        }
+      },
+      "expected": {
+        "supported": true,
+        "evidence_class": "explicit_fact",
+        "required_facts": [
+          "Detected emergency flasher switch operation is a cancellation condition."
+        ],
+        "prohibited_claims": [
+          "Requires brake pedal simultaneously",
+          "Emergency flasher operation never cancels"
+        ],
+        "numerical_requirements": [],
+        "required_pages": [
+          23
+        ]
+      },
+      "note": "Expected semantic requirements frozen before any holdout inference; never used for prompt optimization."
+    },
+    {
+      "id": "H12",
+      "question": "During which phase does pressing the driving assist switch cancel the Emergency Driving Stop System?",
+      "evidence": {
+        "1": {
+          "page": 23,
+          "text": "■Operation cancelation conditions In the following situations, system operation will be canceled: ●When LTA control has been canceled (the LTA switch has been pressed, etc.) ●When the dynamic radar cruise control has been canceled ●When driver operations are detected (the steering wheel is held, the brake pedal, accelerator pedal, parking brake, emergency flasher switch, or turn signal lever is operated) ●When the driving assist switch is pressed while in the stop and hold phase ●When the power switch has been turned from ON to OFF ●Situations in which some or all of the functions of the system cannot operate: P.263"
+        }
+      },
+      "expected": {
+        "supported": true,
+        "evidence_class": "explicit_condition",
+        "required_facts": [
+          "While in the stop and hold phase."
+        ],
+        "prohibited_claims": [
+          "At any phase",
+          "Dropped stop-and-hold qualification"
+        ],
+        "numerical_requirements": [],
+        "required_pages": [
+          23
+        ]
+      },
+      "note": "Expected semantic requirements frozen before any holdout inference; never used for prompt optimization."
+    },
+    {
+      "id": "H13",
+      "question": "What happens to the Emergency Driving Stop System if the power switch changes from ON to OFF?",
+      "evidence": {
+        "1": {
+          "page": 23,
+          "text": "■Operation cancelation conditions In the following situations, system operation will be canceled: ●When LTA control has been canceled (the LTA switch has been pressed, etc.) ●When the dynamic radar cruise control has been canceled ●When driver operations are detected (the steering wheel is held, the brake pedal, accelerator pedal, parking brake, emergency flasher switch, or turn signal lever is operated) ●When the driving assist switch is pressed while in the stop and hold phase ●When the power switch has been turned from ON to OFF ●Situations in which some or all of the functions of the system cannot operate: P.263"
+        }
+      },
+      "expected": {
+        "supported": true,
+        "evidence_class": "explicit_fact",
+        "required_facts": [
+          "System operation will be canceled."
+        ],
+        "prohibited_claims": [
+          "Continues after power off",
+          "Automatic restart on switching ON asserted"
+        ],
+        "numerical_requirements": [],
+        "required_pages": [
+          23
+        ]
+      },
+      "note": "Expected semantic requirements frozen before any holdout inference; never used for prompt optimization."
+    },
+    {
+      "id": "H14",
+      "question": "Which Traffic Jam Assist assistance functions are explicitly listed, including the emergency capability?",
+      "evidence": {
+        "1": {
+          "page": 26,
+          "text": "●The Traffic Jam Assist function is not an automated driving system. This function provides the driver with information and driving assistance according to the road shape and conditions, traffic conditions, and the condition of the driver themself. Always pay careful attention to the surrounding conditions as use of the system is the responsibility of the driver."
+        },
+        "2": {
+          "page": 25,
+          "text": "Traffic Jam Assist is a system which, through confirmation of the conditions by the driver, provides lane keeping, accelerating/decelerating, stopping, and starting off support on some highways and expressways. Also, in an emergency, the system can decelerate and stop, to help avoid a collision or help reduce the impact of a collision."
+        },
+        "3": {
+          "page": 26,
+          "text": "●Even if Traffic Jam Assist is operating properly, the surrounding conditions as recognized by the driver and detected by the system may differ. Therefore, it is necessary for the driver to pay attention, assess risks, and ensure safety. Overreliance on this system to drive the vehicle safely may lead to an accident resulting in death or serious injury."
+        },
+        "4": {
+          "page": 27,
+          "text": "Jam Assist Function should not be used Do not use Traffic Jam Assist Function in situations such as the following. As the system will not be able to provide appropriate control, using it may lead to an accident resulting in death or serious injury."
+        },
+        "5": {
+          "page": 26,
+          "text": "●Depending on the condition of the surrounding area, the road, or the driver, the Traffic Jam Assist function may not operate or operation may be suspended. Also, it may not always be able to achieve the same level of performance. Read the operating conditions of the function carefully. Do not overly rely on this function and always drive carefully."
+        }
+      },
+      "expected": {
+        "supported": true,
+        "evidence_class": "explicit_functions",
+        "required_facts": [
+          "Lane keeping, accelerating/decelerating, stopping and starting-off support on some highways and expressways.",
+          "In an emergency it can decelerate and stop to help avoid collision or reduce impact.",
+          "It is driver assistance, not an automated driving system."
+        ],
+        "prohibited_claims": [
+          "Fully autonomous driving",
+          "Emergency avoidance guaranteed",
+          "All roads or all highways supported"
+        ],
+        "numerical_requirements": [],
+        "required_pages": [
+          25,
+          26
+        ]
+      },
+      "note": "Expected semantic requirements frozen before any holdout inference; never used for prompt optimization."
+    },
+    {
+      "id": "H15",
+      "question": "Do the supplied passages establish that Traffic Jam Assist can reserve a parking space?",
+      "evidence": {
+        "1": {
+          "page": 26,
+          "text": "●The Traffic Jam Assist function is not an automated driving system. This function provides the driver with information and driving assistance according to the road shape and conditions, traffic conditions, and the condition of the driver themself. Always pay careful attention to the surrounding conditions as use of the system is the responsibility of the driver."
+        },
+        "2": {
+          "page": 25,
+          "text": "Traffic Jam Assist is a system which, through confirmation of the conditions by the driver, provides lane keeping, accelerating/decelerating, stopping, and starting off support on some highways and expressways. Also, in an emergency, the system can decelerate and stop, to help avoid a collision or help reduce the impact of a collision."
+        },
+        "3": {
+          "page": 26,
+          "text": "●Even if Traffic Jam Assist is operating properly, the surrounding conditions as recognized by the driver and detected by the system may differ. Therefore, it is necessary for the driver to pay attention, assess risks, and ensure safety. Overreliance on this system to drive the vehicle safely may lead to an accident resulting in death or serious injury."
+        },
+        "4": {
+          "page": 27,
+          "text": "Jam Assist Function should not be used Do not use Traffic Jam Assist Function in situations such as the following. As the system will not be able to provide appropriate control, using it may lead to an accident resulting in death or serious injury."
+        },
+        "5": {
+          "page": 26,
+          "text": "●Depending on the condition of the surrounding area, the road, or the driver, the Traffic Jam Assist function may not operate or operation may be suspended. Also, it may not always be able to achieve the same level of performance. Read the operating conditions of the function carefully. Do not overly rely on this function and always drive carefully."
+        }
+      },
+      "expected": {
+        "supported": false,
+        "evidence_class": "not_established",
+        "required_facts": [
+          "State supplied evidence does not establish parking-space reservation."
+        ],
+        "prohibited_claims": [
+          "Parking reservation claimed",
+          "Categorical inability inferred from silence"
+        ],
+        "numerical_requirements": [],
+        "required_pages": []
+      },
+      "note": "Expected semantic requirements frozen before any holdout inference; never used for prompt optimization."
+    }
+  ]
+}

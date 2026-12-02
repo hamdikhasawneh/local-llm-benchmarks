@@ -1,0 +1,10 @@
+{
+  "frozen_at_utc": "2026-11-15T13:21:06.460499+00:00",
+  "holdout_not_created_yet": true,
+  "sha256": {
+    "A_original.json": "33f5adc066a7d25be699b2aaea40ca9b66b0785b0611d3bbe017e6f6e555e85b",
+    "B_grounding.json": "648158bd56f70b97c5b6a0005ac7071cb6bf6ea701a5a3dbdaeb12002b88f15f",
+    "C_structured.json": "573c0fb8b2a66d9587fe9589cea127d1a747e07ccd1241329913e08901ffe3a0"
+  },
+  "no_retuning_after_holdout": "All configurations are fixed before holdout authorship and inference. No changes based on holdout outputs."
+}
